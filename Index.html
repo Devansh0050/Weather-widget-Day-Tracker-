@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="widget-refresh" content="60">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-opacity: 0.28;
+
+  /* Material 3 Expressive dynamic device theme tokens */
+  --m3-primary: var(--sys-primary, #72e6d5);
+  --m3-on-primary: var(--sys-on-primary, #003731);
+  --m3-primary-container: var(--sys-primary-container, #0d4f48);
+  --m3-on-primary-container: var(--sys-on-primary-container, #9ff2e4);
+
+  --m3-secondary: var(--sys-secondary, #b0ccc7);
+  --m3-on-secondary: var(--sys-on-secondary, #1c3531);
+  --m3-secondary-container: var(--sys-secondary-container, #334b47);
+  --m3-on-secondary-container: var(--sys-on-secondary-container, #cce8e3);
+
+  --m3-tertiary: var(--sys-tertiary, #ffd28a);
+  --m3-on-tertiary: var(--sys-on-tertiary, #422c00);
+  --m3-tertiary-container: var(--sys-tertiary-container, #5e4200);
+  --m3-on-tertiary-container: var(--sys-on-tertiary-container, #ffdea6);
+
+  --m3-surface: var(--sys-surface, #0b1412);
+  --m3-surface-container-lowest: var(--sys-surface-container-lowest, #060d0c);
+  --m3-surface-container-low: var(--sys-surface-container-low, #131c1a);
+  --m3-surface-container: var(--sys-surface-container, #17201e);
+  --m3-surface-container-high: var(--sys-surface-container-high, #212b29);
+  --m3-surface-container-highest: var(--sys-surface-container-highest, #2c3634);
+
+  --m3-on-surface: var(--sys-on-surface, #f2f7f6);
+  --m3-on-surface-variant: var(--sys-on-surface-variant, rgba(226, 238, 235, 0.74));
+  --m3-outline: var(--sys-outline, #8a9592);
+  --m3-outline-variant: var(--sys-outline-variant, rgba(226, 238, 235, 0.16));
+
+  --m3-error: var(--sys-error, #ffb4ab);
+  --m3-error-container: var(--sys-error-container, #93000a);
+  --m3-on-error-container: var(--sys-on-error-container, #ffdad6);
+
+  --panel-base: var(--sys-surface-container-low, var(--m3-surface-container-low));
+  --ink: var(--m3-on-surface);
+  --ink-soft: var(--m3-on-surface-variant);
+  --ink-faint: color-mix(in srgb, var(--m3-on-surface-variant) 68%, transparent);
+  --accent: var(--m3-primary);
+  --accent-alt: var(--m3-tertiary);
+  --radius: var(--sys-widget-radius, clamp(22px, 7.8cqmin, 34px));
+
+  --edge: color-mix(in srgb, var(--m3-on-surface) 14%, transparent);
+  --edge-top: color-mix(in srgb, var(--m3-on-surface) 26%, transparent);
+  --hairline: color-mix(in srgb, var(--m3-on-surface) 11%, transparent);
+
+  --clock-font: "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
+  --clock-tracking: -0.03em;
+  --clock-weight: 800;
+  --clock-scale: 1;
+  --clock-alt-color: var(--m3-primary);
+
+  --day-start: 28.75%;
+  --day-width: 45.28%;
+  --now-pos: 88%;
+}
+
+/* Light mode adjustments only — Dark mode remains untouched */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg-opacity: 0.76;
+    --panel-base: var(--sys-surface-container-low, var(--sys-surface, #eef1ec));
+  }
+  :root:not([data-theme="dark"]) .panel {
+    background:
+      radial-gradient(
+        115% 95% at 12% 0%,
+        color-mix(in srgb, var(--m3-primary) 8%, transparent),
+        transparent 56%
+      ),
+      radial-gradient(
+        95% 85% at 92% 100%,
+        color-mix(in srgb, var(--m3-tertiary) 6%, transparent),
+        transparent 60%
+      ),
+      color-mix(in srgb, var(--panel-base) calc(var(--bg-opacity) * 100%), transparent);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.88),
+      inset 0 0 0 1px color-mix(in srgb, var(--m3-on-surface) 10%, transparent),
+      0 12px 28px -12px rgba(0, 0, 0, 0.22);
+  }
+  :root:not([data-theme="dark"]) .clock-time,
+  :root:not([data-theme="dark"]) .clock-weekday,
+  :root:not([data-theme="dark"]) .temp {
+    text-shadow: none;
+  }
+  :root:not([data-theme="dark"]) .weather-symbol {
+    filter: none;
+  }
+}
+
+:root[data-theme="light"] {
+  --bg-opacity: 0.76;
+  --panel-base: var(--sys-surface-container-low, var(--sys-surface, #eef1ec));
+}
+:root[data-theme="light"] .panel {
+  background:
+    radial-gradient(
+      115% 95% at 12% 0%,
+      color-mix(in srgb, var(--m3-primary) 8%, transparent),
+      transparent 56%
+    ),
+    radial-gradient(
+      95% 85% at 92% 100%,
+      color-mix(in srgb, var(--m3-tertiary) 6%, transparent),
+      transparent 60%
+    ),
+    color-mix(in srgb, var(--panel-base) calc(var(--bg-opacity) * 100%), transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.88),
+    inset 0 0 0 1px color-mix(in srgb, var(--m3-on-surface) 10%, transparent),
+    0 12px 28px -12px rgba(0, 0, 0, 0.22);
+}
+:root[data-theme="light"] .clock-time,
+:root[data-theme="light"] .clock-weekday,
+:root[data-theme="light"] .temp {
+  text-shadow: none;
+}
+:root[data-theme="light"] .weather-symbol {
+  filter: none;
+}
+
+.panel[data-clock-font="pixel-lock"] {
+  --clock-font: "Anton", "Outfit", system-ui, sans-serif;
+  --clock-tracking: 0.015em;
+  --clock-weight: 500;
+  --clock-scale: 1.08;
+  --clock-alt-color: color-mix(in srgb, var(--m3-primary) 82%, var(--ink));
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: transparent;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", "DM Sans", system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.panel {
+  position: fixed;
+  inset: 0;
+  container-type: size;
+  container-name: widget;
+  border-radius: var(--radius);
+  background:
+    radial-gradient(
+      115% 95% at 12% 0%,
+      color-mix(in srgb, var(--m3-primary) 16%, transparent),
+      transparent 56%
+    ),
+    radial-gradient(
+      95% 85% at 92% 100%,
+      color-mix(in srgb, var(--m3-tertiary) 12%, transparent),
+      transparent 60%
+    ),
+    color-mix(in srgb, var(--panel-base) calc(var(--bg-opacity) * 100%), transparent);
+  backdrop-filter: blur(26px) saturate(160%);
+  -webkit-backdrop-filter: blur(26px) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 var(--edge-top),
+    inset 0 0 0 1px var(--edge),
+    0 18px 40px -16px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.35s ease, box-shadow 0.35s ease, color 0.3s ease;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  padding: clamp(12px, 5cqmin, 24px) clamp(16px, 6.5cqmin, 26px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(8px, 3cqmin, 16px);
+}
+
+.now {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(8px, 3cqi, 16px);
+  min-width: 0;
+}
+
+.temp-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(6px, 2.2cqi, 11px);
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+.weather-symbol {
+  width: clamp(22px, min(9.5cqi, 24cqb), 36px);
+  height: clamp(22px, min(9.5cqi, 24cqb), 36px);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--m3-primary);
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--m3-primary) 45%, transparent));
+}
+
+.weather-symbol svg { width: 100%; height: 100%; }
+
+.temp {
+  font-family: "Outfit", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  font-size: clamp(22px, min(12cqi, 28cqb), 44px);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--m3-primary);
+  text-shadow: 0 2px 14px color-mix(in srgb, var(--m3-primary) 28%, transparent);
+}
+
+.summary {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(4px, 1.2cqmin, 7px);
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+.condition-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  max-width: 100%;
+}
+
+.condition {
+  font-family: "Plus Jakarta Sans", "DM Sans", system-ui, sans-serif;
+  font-size: clamp(12.5px, min(4.1cqi, 14cqb), 16.5px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--m3-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.aqi-pill {
+  --aqi-bg: var(--m3-tertiary-container);
+  --aqi-ink: var(--m3-on-tertiary-container);
+  --aqi-border: color-mix(in srgb, var(--aqi-ink) 32%, transparent);
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: clamp(2.5px, 0.9cqmin, 4px) clamp(7px, 2.1cqi, 10px);
+  border-radius: 999px;
+  font-size: clamp(9px, min(2.7cqi, 9cqb), 11px);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--aqi-ink);
+  background: var(--aqi-bg);
+  border: 1px solid var(--aqi-border);
+}
+
+.aqi-pill b { font-weight: 800; color: var(--aqi-ink); }
+
+.range {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: clamp(2px, 0.7cqmin, 3.5px) clamp(7px, 2cqi, 10px);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--m3-secondary-container) 62%, transparent);
+  border: 1px solid color-mix(in srgb, var(--m3-outline-variant) 70%, transparent);
+  font-size: clamp(10px, min(3.2cqi, 11cqb), 12.5px);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--m3-on-secondary-container);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.range b { font-weight: 800; color: var(--m3-primary); }
+.range-dot { opacity: 0.55; }
+
+.mid-clock {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-block: clamp(4px, 1.5cqmin, 8px);
+}
+
+.clock-stack {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(5px, 1.6cqmin, 8px);
+}
+
+.clock-time {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: clamp(4px, 1.4cqi, 9px);
+  font-family: var(--clock-font);
+  font-size: calc(clamp(26px, min(16cqi, 26cqb), 64px) * var(--clock-scale));
+  font-weight: var(--clock-weight);
+  letter-spacing: var(--clock-tracking);
+  line-height: 0.92;
+  color: var(--m3-on-surface);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-shadow: 0 2px 22px rgba(0, 0, 0, 0.3);
+}
+
+.clock-digits { display: inline-flex; align-items: baseline; }
+.clock-digit-group { display: inline-block; }
+
+/* Balanced spacing around ( : ) in Time */
+.clock-colon {
+  display: inline-block;
+  width: 0.18em;
+  margin-inline: 0.11em;
+  text-align: center;
+  transform: translateY(-0.04em);
+}
+
+.panel[data-clock-font="pixel-lock"] .clock-digit-group--min {
+  color: var(--clock-alt-color);
+  margin-left: 0;
+}
+
+.panel[data-clock-font="pixel-lock"] .clock-colon {
+  display: inline-block;
+  width: 0.18em;
+  margin-inline: 0.11em;
+  text-align: center;
+  color: color-mix(in srgb, var(--m3-on-surface) 55%, var(--m3-primary));
+  transform: translateY(-0.04em);
+}
+
+.clock-period {
+  font-family: "Plus Jakarta Sans", "DM Sans", system-ui, sans-serif;
+  font-size: calc(0.32em / var(--clock-scale));
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  transform: translateY(-0.1em);
+  color: var(--m3-primary);
+}
+
+.clock-weekday {
+  font-family: "Plus Jakarta Sans", "DM Sans", system-ui, sans-serif;
+  font-size: clamp(12px, min(3.6cqi, 10.5cqb), 15px);
+  font-weight: 800;
+  -webkit-text-stroke: 0.35px currentColor;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--m3-primary);
+  padding: 0 0 0 0.2em;
+  margin: 0;
+  border: none;
+  background: transparent;
+  text-align: center;
+  opacity: 0.96;
+}
+
+.sun-gui {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 2.2cqmin, 12px);
+  padding-top: clamp(7px, 2.4cqmin, 14px);
+  border-top: 1px solid var(--hairline);
+  font-variant-numeric: tabular-nums;
+}
+
+.sun-labels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(6px, 2cqi, 10px);
+}
+
+.sun-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(4px, 1.4cqi, 6px);
+  min-width: 0;
+}
+
+.sun-meta--left { justify-self: start; }
+.sun-meta--right { justify-self: end; }
+
+.sun-meta svg {
+  width: clamp(13px, 3.5cqmin, 16px);
+  height: clamp(13px, 3.5cqmin, 16px);
+  color: var(--m3-primary);
+  opacity: 0.96;
+  flex-shrink: 0;
+}
+
+.sun-meta b {
+  font-family: "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: clamp(11px, min(3.3cqi, 10.5cqb), 13.5px);
+  font-weight: 800;
+  color: var(--m3-on-surface);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.day-progress {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: clamp(3px, 1cqmin, 4.5px) clamp(8px, 2.4cqi, 11px);
+  border-radius: 999px;
+  background: var(--m3-primary-container);
+  border: 1px solid color-mix(in srgb, var(--m3-primary) 40%, transparent);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--m3-primary) 22%, transparent);
+  font-size: clamp(9.5px, min(2.8cqi, 9cqb), 11.5px);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--m3-on-primary-container);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.day-progress b {
+  color: var(--m3-primary);
+  font-weight: 800;
+}
+
+.sun-track-wrap {
+  position: relative;
+  width: 100%;
+  height: clamp(14px, 4.6cqmin, 20px);
+  display: flex;
+  align-items: center;
+}
+
+.sun-track {
+  position: relative;
+  width: 100%;
+  height: clamp(5px, 1.8cqmin, 7px);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--m3-surface-container-highest) 85%, transparent);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+.sun-day {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--day-start, 28.75%);
+  width: var(--day-width, 45.28%);
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    #ff6a1a 0%,
+    #ff9b2e 21%,
+    #ffe000 47%,
+    #fff36b 61%,
+    #ffd900 75%,
+    #ff8a24 88%,
+    #ff5a1f 100%
+  );
+  box-shadow: 0 0 10px rgba(255, 190, 50, 0.55);
+}
+
+.sun-marker {
+  position: absolute;
+  top: 50%;
+  left: var(--now-pos, 88%);
+  transform: translate(-50%, -50%);
+  width: clamp(15px, 4.8cqmin, 21px);
+  height: clamp(15px, 4.8cqmin, 21px);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--m3-surface-container-lowest) 76%, transparent);
+  border: 1px solid color-mix(in srgb, var(--m3-on-surface) 26%, transparent);
+  z-index: 3;
+  transition: left 0.35s linear, background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.marker-icon {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.marker-icon svg {
+  width: 86%;
+  height: 86%;
+  display: block;
+}
+
+.panel[data-phase="day"] .sun-marker {
+  background: color-mix(in srgb, var(--m3-tertiary-container) 85%, transparent);
+  border-color: color-mix(in srgb, var(--m3-tertiary) 75%, transparent);
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--m3-tertiary) 35%, transparent),
+    0 0 13px 2px color-mix(in srgb, var(--m3-tertiary) 90%, transparent),
+    0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.panel[data-phase="day"] .marker-sun {
+  display: grid;
+  filter: drop-shadow(0 0 5px rgba(255, 200, 40, 0.95));
+}
+
+.panel[data-phase="day"] .marker-moon {
+  display: none;
+}
+
+.panel[data-phase="night"] .sun-marker {
+  background: color-mix(in srgb, var(--m3-surface-container-lowest) 88%, transparent);
+  border-color: color-mix(in srgb, var(--m3-primary) 40%, transparent);
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--m3-primary) 22%, transparent),
+    0 0 11px 1px color-mix(in srgb, var(--m3-primary) 55%, transparent),
+    0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.panel[data-phase="night"] .marker-moon {
+  display: grid;
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--m3-primary) 75%, transparent));
+}
+
+.panel[data-phase="night"] .marker-sun {
+  display: none;
+}
+
+@container widget (max-width: 310px) {
+  .now { flex-wrap: wrap; }
+  .sun-labels { gap: 4px; }
+}
+
+@container widget (max-height: 155px) {
+  .content { padding: clamp(10px, 8cqb, 16px) clamp(14px, 4cqi, 22px); gap: clamp(4px, 4cqb, 8px); }
+  .day-progress { padding: 2px 6px; font-size: clamp(8px, 5.5cqb, 9.5px); }
+  .mid-clock { position: absolute; left: 50%; top: clamp(10px, 7.5cqb, 15px); transform: translateX(-50%); flex: none; padding-block: 0; }
+  .clock-time { font-size: calc(clamp(18px, min(7.5cqi, 26cqb), 32px) * var(--clock-scale)); }
+  .clock-weekday { font-size: clamp(9.5px, 5.8cqb, 11.5px); }
+  .sun-gui { gap: clamp(3px, 3cqb, 6px); padding-top: clamp(4px, 4cqb, 8px); }
+}
+
+@container widget (max-width: 215px) {
+  .aqi-pill { display: none; }
+}
+
+@container widget (max-height: 62px) {
+  .sun-labels { display: none; }
+  .clock-weekday { display: none; }
+}
+
+@container widget (max-height: 46px) {
+  .sun-gui { display: none; }
+}
+</style>
+</head>
+<body>
+<main
+  class="panel"
+  id="panel" data-action="refresh" aria-label="Refresh"
+  data-clock-font="pixel-lock"
+  data-phase="day"
+>
+  <div class="content">
+    <div class="now">
+      <div class="summary">
+        <div class="condition-row">
+          <div class="condition" id="condition-text">--</div>
+          <span class="aqi-pill" id="aqi-pill">AQI <b id="aqi-val">--</b></span>
+        </div>
+        <div class="range" id="range"><b>↑ --°</b><span class="range-dot">·</span><span>↓ --°</span></div>
+      </div>
+
+      <div class="temp-wrap">
+        <span class="weather-symbol" id="weather-symbol" aria-hidden="true"></span>
+        <div class="temp" id="temp">--°</div>
+      </div>
+    </div>
+
+    <div class="mid-clock" id="mid-clock">
+      <div class="clock-stack">
+        <div class="clock-time" id="clock-time">
+          <span class="clock-digits" id="clock-hm">
+            <span class="clock-digit-group clock-digit-group--hr" id="clock-hr">--</span><span class="clock-colon">:</span><span class="clock-digit-group clock-digit-group--min" id="clock-min">--</span>
+          </span>
+          <span class="clock-period" id="clock-period"></span>
+        </div>
+        <div class="clock-weekday" id="clock-weekday"></div>
+      </div>
+    </div>
+
+    <div class="sun-gui" id="sun-gui">
+      <div class="sun-labels">
+        <span class="sun-meta sun-meta--left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2v4"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/>
+            <path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m8 6 4-4 4 4"/>
+            <path d="M16 18a4 4 0 0 0-8 0"/>
+          </svg>
+          <b id="sunrise-text">6:00 AM</b>
+        </span>
+
+        <div class="day-progress" id="day-progress"><b>0.0%</b> DAY</div>
+
+        <span class="sun-meta sun-meta--right">
+          <b id="sunset-text">6:00 PM</b>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 10V2"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/>
+            <path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m16 6-4 4-4-4"/>
+            <path d="M16 18a4 4 0 0 0-8 0"/>
+          </svg>
+        </span>
+      </div>
+
+      <div class="sun-track-wrap">
+        <div class="sun-track">
+          <div class="sun-day" id="sun-day"></div>
+        </div>
+        <div class="sun-marker" id="sun-marker" aria-label="Time ph
